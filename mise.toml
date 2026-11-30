@@ -1,0 +1,16 @@
+[tools]
+air = "latest"
+go = "latest"
+golangci-lint = "latest"
+gotestsum = "latest"
+
+
+[tasks]
+build = "go build -o auth-rest-api -v ./main.go"
+test = "gotestsum -- -count=1 -cover ./..."
+lint = "golangci-lint run ./..."
+clean = "go clean"
+dev = "air -c .air.toml"
+docker-build = "docker build -t auth-rest-api ."
+docker-run = "docker run -p 9001:9001 auth-rest-api"
+build-linux = "CGO_ENABLE=0 GOOS=linux GOARCH=amd64 go build -o auth-rest-api -v ./cmd/main.go docker run --rm -it -v "
